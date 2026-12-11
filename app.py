@@ -17,10 +17,11 @@ SCOPES = [
     "https://www.googleapis.com/auth/drive"
 ]
 
-credentials = Credentials.from_service_account_file(
-    "credentials.json",
+credentials = Credentials.from_service_account_info(
+    dict(st.secrets["gcp_service_account"]),
     scopes=SCOPES
 )
+
 
 client = gspread.authorize(credentials)
 
